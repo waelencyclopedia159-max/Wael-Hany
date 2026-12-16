@@ -20,7 +20,7 @@ a{color:inherit;text-decoration:none}
 
 .up{opacity:0;transform:translateY(46px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .up.in{opacity:1;transform:none}
-@media(max-width:760px){body{zoom:.95}}
+@media(max-width:760px){body{zoom:.9}.w,.sec.w{padding-left:34px;padding-right:34px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -137,6 +137,7 @@ a{color:inherit;text-decoration:none}
 
 <style>
 .sec{padding:120px 0 30px}
+.sec.w{padding-left:28px;padding-right:28px}
 .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
 .hd h2{font-size:clamp(60px,8vw,112px);margin-top:10px}
 .hd p{color:var(--soft);max-width:360px;margin:0}
@@ -255,7 +256,8 @@ const near=p=>xs.reduce((b,x,i)=>Math.abs(x-p)<Math.abs(xs[b]-p)?i:b,0);
 const draw=p=>{pos=Math.max(2,Math.min(98,p));$('#fill').style.width=pos+'%';$('#head').style.left=pos+'%';const n=near(pos),cur=Math.abs(xs[n]-pos)<7?n:-1;
 [...$('#yrs').children].forEach((y,i)=>{y.classList.toggle('on',pos>=xs[i]-.5);y.classList.toggle('cur',i==cur)});
 [...$('#cards').children].forEach((c,i)=>{c.classList.toggle('on',pos>=xs[i]-.5);c.classList.toggle('cur',i==cur)});ru.setAttribute('aria-valuenow',2022+(cur<0?n:cur))};
-const snapTo=i=>{manual=true;box.classList.add('snap');draw(xs[i]);clearTimeout(box._t);box._t=setTimeout(()=>box.classList.remove('snap'),600)};
+const tlw=box.parentElement;const center=i=>{if(tlw.scrollWidth<=tlw.clientWidth+2)return;const x=ru.offsetLeft+ru.offsetWidth*xs[i]/100-tlw.clientWidth/2;tlw.scrollTo({left:Math.max(0,x),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const snapTo=i=>{manual=true;box.classList.add('snap');draw(xs[i]);center(i);clearTimeout(box._t);box._t=setTimeout(()=>box.classList.remove('snap'),600)};
 const pAt=e=>{const r=ru.getBoundingClientRect();return (e.clientX-r.left)/r.width*100};
 ru.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;manual=true;box.classList.remove('snap');ru.setPointerCapture(e.pointerId);draw(pAt(e));ru.onpointermove=ev=>draw(pAt(ev))});
 ru.addEventListener('pointerup',()=>{ru.onpointermove=null;snapTo(near(pos))});
