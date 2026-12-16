@@ -95,7 +95,8 @@ a{color:inherit;text-decoration:none}
 .nx a.big:hover{color:var(--lime)}
 #tl{position:fixed;left:0;right:0;bottom:0;height:48px;background:#111113;border-top:1px solid var(--line);z-index:40;padding:8px 14px 8px 54px;display:grid}
 #tl .t{position:relative;display:flex;gap:3px}
-#tl .t::before{content:attr(data-k);position:absolute;left:-40px;top:50%;transform:translateY(-50%);font:500 11px 'JetBrains Mono',monospace;color:var(--dim)}
+#tl .tlg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:30px;height:19px;color:var(--ink);display:flex}
+#tl .tlg svg{width:100%;height:100%}
 #tl button{all:unset;box-sizing:border-box;flex:1;cursor:pointer;background:#3A5512;color:#DDF5B0;font:500 11px 'JetBrains Mono',monospace;padding:0 10px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;border-radius:3px}
 #tl button.on{background:#5C8A1C;color:#fff}
 #tl button:hover,#tl button:focus-visible{background:var(--lime);color:#000}
@@ -106,13 +107,13 @@ a{color:inherit;text-decoration:none}
 <a class="big" id="next" href="#"></a>
 <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:40px"><a class="btn" href="index.html#contact">Start a project</a><a class="btn o" href="index.html#work">All work</a></div>
 </section>
-<div id="tl" aria-label="Videos on this page"><div class="t" data-k="V1" id="v1"></div><div id="ph"></div></div>
+<div id="tl" aria-label="Videos on this page"><span class="tlg" id="tlg"></span><div class="t" data-k="V1" id="v1"></div><div id="ph"></div></div>
 
 <script src="videos.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),U=WHU,keys=['medical','education','sports','realestate','longform'];
-$('#lg').innerHTML=U.logo;
+$('#lg').innerHTML=U.logo;$('#tlg').innerHTML=U.logo;
 /* hand-drawn storyboard panel used until real frames exist */
 const shots=['CU','MS','WS','OTS','ECU','INSERT'];
 const panel=(i)=>{const r=n=>(Math.sin(i*9.1+n*3.7)*2).toFixed(1),s=shots[i%6];let g='';
