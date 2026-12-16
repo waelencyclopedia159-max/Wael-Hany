@@ -105,9 +105,11 @@ a{color:inherit;text-decoration:none}
 </div></div>
 
 <style>
-.tlw{overflow-x:auto;padding:8px 0 10px;scrollbar-width:thin}
+.tlw{overflow-x:auto;padding:8px 0 10px;scrollbar-width:thin;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.tlw .sn{position:absolute;top:0;width:1px;height:1px;scroll-snap-align:center;pointer-events:none}
+@media(hover:hover) and (pointer:fine){.tlw{scroll-snap-type:none}}
 .tlbox{min-width:900px;position:relative;padding:34px 28px 28px;border-radius:22px;background:linear-gradient(90deg,rgba(38,66,10,.35),transparent 35%),#0E0E10;border:1px solid var(--line)}
-.ru{position:relative;height:64px;margin:0 0 26px;cursor:grab;touch-action:pan-y;user-select:none;outline:none}
+.ru{position:relative;height:64px;margin:0 0 26px;cursor:grab;touch-action:pan-x pan-y;user-select:none;outline:none}
 .ru:active{cursor:grabbing}
 .ru:focus-visible{box-shadow:0 0 0 2px var(--lime);border-radius:8px}
 .snap .fill,.snap .head{transition:width .55s cubic-bezier(.16,1,.3,1),left .55s cubic-bezier(.16,1,.3,1)}
@@ -252,6 +254,7 @@ $('#yrs').innerHTML=exp.map((e,i)=>`<button data-i="${i}" style="left:${xs[i]}%"
 $('#majs').innerHTML=xs.map(x=>`<i class="maj" style="left:${x}%"></i>`).join('');
 $('#cards').innerHTML=exp.map((e,i)=>`<div class="card" data-i="${i}"><b>${e[0]}</b><h3>${e[1]}</h3><p>${e[2]}</p></div>`).join('');
 const ru=$('#ru'),box=$('#tlbox');let manual=false,pos=4;
+box.insertAdjacentHTML('beforeend',xs.map(()=>'<i class="sn"></i>').join(''));const placeSn=()=>box.querySelectorAll('.sn').forEach((e,i)=>e.style.left=(ru.offsetLeft+ru.offsetWidth*xs[i]/100)+'px');placeSn();addEventListener('resize',placeSn);
 const near=p=>xs.reduce((b,x,i)=>Math.abs(x-p)<Math.abs(xs[b]-p)?i:b,0);
 const draw=p=>{pos=Math.max(2,Math.min(98,p));$('#fill').style.width=pos+'%';$('#head').style.left=pos+'%';const n=near(pos),cur=Math.abs(xs[n]-pos)<7?n:-1;
 [...$('#yrs').children].forEach((y,i)=>{y.classList.toggle('on',pos>=xs[i]-.5);y.classList.toggle('cur',i==cur)});
@@ -259,15 +262,15 @@ const draw=p=>{pos=Math.max(2,Math.min(98,p));$('#fill').style.width=pos+'%';$('
 const tlw=box.parentElement;let progScroll=0,swT;const center=i=>{if(tlw.scrollWidth<=tlw.clientWidth+2)return;progScroll=Date.now();const x=ru.offsetLeft+ru.offsetWidth*xs[i]/100-tlw.clientWidth/2;tlw.scrollTo({left:Math.max(0,x),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 const snapTo=i=>{manual=true;box.classList.add('snap');draw(xs[i]);center(i);clearTimeout(box._t);box._t=setTimeout(()=>box.classList.remove('snap'),600)};
 const midP=()=>{const max=tlw.scrollWidth-tlw.clientWidth,L=tlw.scrollLeft,S=xs.map(x=>Math.max(0,Math.min(max,ru.offsetLeft+ru.offsetWidth*x/100-tlw.clientWidth/2)));if(L<=S[0])return xs[0];for(let k=1;k<5;k++){if(L<=S[k]){const f=S[k]>S[k-1]?(L-S[k-1])/(S[k]-S[k-1]):1;return xs[k-1]+(xs[k]-xs[k-1])*f}}return xs[4]};
-tlw.addEventListener('scroll',()=>{if(Date.now()-progScroll<250){progScroll=Date.now();return}if(tlw.scrollWidth<=tlw.clientWidth+2)return;if(tlw._o==null){tlw._o=tlw._l=tlw.scrollLeft;tlw._s=near(pos)}const d=Math.sign(tlw.scrollLeft-tlw._l);tlw._l=tlw.scrollLeft;if(d)tlw._d=d;manual=true;box.classList.remove('snap');draw(midP());clearTimeout(swT);swT=setTimeout(()=>{let i=near(midP());const mv=tlw.scrollLeft-tlw._o;if(i==tlw._s&&Math.abs(mv)>24)i=Math.max(0,Math.min(4,i+Math.sign(mv)));tlw._o=null;snapTo(i)},140)},{passive:true});
+const isTouchScroll=()=>tlw.scrollWidth>tlw.clientWidth+2;let swRaf=0;tlw.addEventListener('scroll',()=>{if(!isTouchScroll())return;if(Date.now()-progScroll<250){progScroll=Date.now();return}manual=true;box.classList.remove('snap');if(!swRaf)swRaf=requestAnimationFrame(()=>{swRaf=0;draw(midP())});clearTimeout(swT);swT=setTimeout(settle,90)},{passive:true});const settle=()=>{if(swRaf){cancelAnimationFrame(swRaf);swRaf=0}const i=near(midP());box.classList.add('snap');draw(xs[i]);clearTimeout(box._t);box._t=setTimeout(()=>box.classList.remove('snap'),600)};if('onscrollend' in window)tlw.addEventListener('scrollend',()=>{if(isTouchScroll()&&Date.now()-progScroll>250){clearTimeout(swT);settle()}});
 const pAt=e=>{const r=ru.getBoundingClientRect();return (e.clientX-r.left)/r.width*100};
-ru.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;manual=true;box.classList.remove('snap');ru.setPointerCapture(e.pointerId);draw(pAt(e));ru.onpointermove=ev=>draw(pAt(ev))});
-ru.addEventListener('pointerup',()=>{ru.onpointermove=null;snapTo(near(pos))});
+ru.addEventListener('pointerdown',e=>{if(e.target.closest('button')||(e.pointerType!='mouse'&&isTouchScroll()))return;manual=true;box.classList.remove('snap');ru.setPointerCapture(e.pointerId);draw(pAt(e));ru.onpointermove=ev=>draw(pAt(ev))});
+ru.addEventListener('pointerup',()=>{if(!ru.onpointermove)return;ru.onpointermove=null;snapTo(near(pos))});
 $('#yrs').querySelectorAll('button').forEach(b=>b.onclick=()=>snapTo(+b.dataset.i));
 $('#cards').querySelectorAll('.card').forEach(c=>c.onclick=()=>snapTo(+c.dataset.i));
 ru.addEventListener('keydown',e=>{const n=near(pos);if(e.key=='ArrowRight'){e.preventDefault();snapTo(Math.min(4,n+1))}if(e.key=='ArrowLeft'){e.preventDefault();snapTo(Math.max(0,n-1))}});
 const tlS=()=>{if(manual)return;const r=$('#experience').getBoundingClientRect();let p=(innerHeight*.8-r.top)/(r.height*.75);p=Math.max(0,Math.min(1,p));draw(4+p*86)};
-addEventListener('scroll',tlS,{passive:true});tlS();
+let tlR=0;addEventListener('scroll',()=>{if(!tlR)tlR=requestAnimationFrame(()=>{tlR=0;tlS()})},{passive:true});tlS();
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const start=()=>document.body.classList.add('go');
 let lf=0;const lt=setInterval(()=>{lf+=3;$('#ltc').textContent=U.tc(lf);if(lf>=60){clearInterval(lt);$('#load').classList.add('out');setTimeout(()=>{start();$('#load').remove()},700)}},40);
@@ -287,7 +290,7 @@ v1.innerHTML=secs.map((s,i)=>{const h=(i<3?els[i+1].offsetTop:z)-els[i].offsetTo
 tl.querySelectorAll('button').forEach(b=>b.onclick=()=>goTo(b.dataset.s));onS()};
 const onS=()=>{const p=Math.max(0,Math.min(1,(scrollY-range[0])/(range[1]-range[0])));ph.style.left=(54+(tl.clientWidth-68)*p)+'px';
 const mid=scrollY+innerHeight*.5;v1.querySelectorAll('button').forEach(b=>{const s=document.getElementById(b.dataset.s);b.classList.toggle('on',mid>=s.offsetTop&&mid<s.offsetTop+s.offsetHeight)})};
-addEventListener('scroll',onS,{passive:true});addEventListener('resize',build);addEventListener('load',build);build();
+let onR=0;addEventListener('scroll',()=>{if(!onR)onR=requestAnimationFrame(()=>{onR=0;onS()})},{passive:true});addEventListener('resize',build);addEventListener('load',build);build();
 }
 </script>
 </body>
