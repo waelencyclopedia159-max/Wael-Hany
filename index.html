@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wael Hany — Senior Video Editor</title>
 <meta name="claude:search" content="Portfolio landing page for a senior video editor, styled like an editing timeline. Dark page with a lime glow portrait, services with a slash logo, work grouped as medical, educational and sports reels plus long-form content, each opening its own page. A timeline bar at the bottom tracks scroll.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Aref+Ruqaa:wght@700&display=swap">
 <style>
 :root{--bg:#0B0B0C;--ink:#ECE7DD;--soft:#B9B4AA;--dim:#8A8A90;--line:#26262B;--lime:#C6FF3D}
 *{box-sizing:border-box;min-width:0}
@@ -20,6 +20,7 @@ a{color:inherit;text-decoration:none}
 
 .up{opacity:0;transform:translateY(46px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .up.in{opacity:1;transform:none}
+@media(max-width:760px){body{zoom:.95}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -34,12 +35,12 @@ a{color:inherit;text-decoration:none}
 .brand svg{width:38px;height:24px}
 .top nav{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--soft)}
 .top nav a:hover{color:var(--ink)}
-.rec{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b30;margin-right:8px;animation:bl 1s steps(2) infinite}
+.arn{font:700 26px 'Aref Ruqaa',serif;color:var(--ink);line-height:1;white-space:nowrap;transform:translateY(-2px)}
 @keyframes bl{50%{opacity:0}}
 @media(max-width:760px){.top nav{display:none}}
 </style>
 <div id="load"><b id="ltc">00:00:00:00</b><span class="m" style="color:var(--dim)">Importing footage…</span></div>
-<header class="top"><div class="w"><a class="brand" href="#top"><span id="lg1"></span>WAEL HANY</a><nav><a href="#experience">Experience</a><a href="#services">What I do</a><a href="#work">Work</a><a href="#contact">Contact</a></nav><span class="m"><span class="rec"></span><span id="tc">00:00:00:00</span></span></div></header>
+<header class="top"><div class="w"><a class="brand" href="#top"><span id="lg1"></span>WAEL HANY</a><nav><a href="#experience">Experience</a><a href="#services">What I do</a><a href="#work">Work</a><a href="#contact">Contact</a></nav><span class="arn" lang="ar" dir="rtl">وائل هاني</span></div></header>
 
 <style>
 .hero{position:relative;min-height:min(100svh,920px);padding-top:68px;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -69,9 +70,10 @@ a{color:inherit;text-decoration:none}
 .lead{color:var(--soft);font-size:17px;margin:16px 0 0;max-width:400px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .copy{position:relative;z-index:2}
-.pic{position:absolute;z-index:1;right:1%;top:68px;bottom:0;display:flex;justify-content:flex-end;pointer-events:none}
-.pic img{height:100%;width:auto;display:block;object-fit:cover;object-position:top;-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.12) 16%,rgba(0,0,0,.55) 32%,#000 46%,#000 90%,transparent 100%),linear-gradient(to top,transparent 0,#000 22%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.12) 16%,rgba(0,0,0,.55) 32%,#000 46%,#000 90%,transparent 100%),linear-gradient(to top,transparent 0,#000 22%,#000 88%,transparent 100%);mask-composite:intersect;opacity:0;transform:scale(1.04);transition:opacity 1.4s,transform 1.8s}
-.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(38,66,10,.33) 0%,rgba(28,48,8,.19) 22%,rgba(18,30,6,.07) 45%,transparent 62%)}
+.hero .w{position:relative}
+.pic{position:absolute;z-index:1;right:4px;top:0;bottom:0;display:flex;justify-content:flex-end;pointer-events:none}
+.pic img{height:100%;width:auto;display:block;object-fit:cover;object-position:top;-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.12) 16%,rgba(0,0,0,.55) 32%,#000 46%,#000 54%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.12) 84%,transparent 100%),linear-gradient(to top,transparent 0,#000 22%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.12) 16%,rgba(0,0,0,.55) 32%,#000 46%,#000 54%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.12) 84%,transparent 100%),linear-gradient(to top,transparent 0,#000 22%,#000 88%,transparent 100%);mask-composite:intersect;opacity:0;transform:scale(1.04);transition:opacity 1.4s,transform 1.8s}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(38,66,10,.33) 0%,rgba(28,48,8,.19) 22%,rgba(18,30,6,.07) 45%,transparent 62%),linear-gradient(270deg,rgba(38,66,10,.1) 0%,rgba(28,48,8,.05) 18%,transparent 40%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 70% 80% at 72% 42%,rgba(140,220,40,.08),rgba(140,220,40,.024) 55%,transparent 80%)}
 .go .pic img{opacity:1;transform:none}
 @media(max-width:860px){.hero .w{grid-template-columns:1fr}.pic{position:relative;right:auto;top:auto;order:-1;height:auto;justify-content:center}.pic img{height:auto;width:100%;max-height:520px}.copy{padding:0 0 48px}}
@@ -279,7 +281,7 @@ let range=[0,1];
 const build=()=>{const els=secs.map(s=>document.getElementById(s[0]));const a=els[0].offsetTop,z=document.documentElement.scrollHeight;range=[a-innerHeight*.5,z-innerHeight];
 v1.innerHTML=secs.map((s,i)=>{const h=(i<3?els[i+1].offsetTop:z)-els[i].offsetTop;return `<button style="flex:${h}" data-s="${s[0]}">${s[1]}</button>`}).join('');
 tl.querySelectorAll('button').forEach(b=>b.onclick=()=>goTo(b.dataset.s));onS()};
-const onS=()=>{const p=Math.max(0,Math.min(1,(scrollY-range[0])/(range[1]-range[0])));ph.style.left=(54+(tl.clientWidth-68)*p)+'px';$('#tc').textContent=U.tc(Math.round(p*25*95));
+const onS=()=>{const p=Math.max(0,Math.min(1,(scrollY-range[0])/(range[1]-range[0])));ph.style.left=(54+(tl.clientWidth-68)*p)+'px';
 const mid=scrollY+innerHeight*.5;v1.querySelectorAll('button').forEach(b=>{const s=document.getElementById(b.dataset.s);b.classList.toggle('on',mid>=s.offsetTop&&mid<s.offsetTop+s.offsetHeight)})};
 addEventListener('scroll',onS,{passive:true});addEventListener('resize',build);addEventListener('load',build);build();
 }
