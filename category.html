@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wael Hany — Work</title>
-<meta name="claude:search" content="A work category page from a video editor's portfolio. The category's videos play stacked down the centre, while faint pencil storyboard sketches drawn from the video frames and a small editing timeline drift down both sides. Dark page with lime accents.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500&family=Montserrat:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<meta name="claude:search" content="A work category page from a video editor's portfolio. The category's videos play stacked down the centre, with faint line-drawn storyboard frames with handwritten captions scattered in the dark margins, each redrawing a shot from the videos at the same shape. Dark page with lime accents.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500&family=Cairo:wght@800&family=Montserrat:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 :root{--bg:#0B0B0C;--ink:#ECE7DD;--soft:#B9B4AA;--dim:#8A8A90;--line:#26262B;--lime:#C6FF3D}
 *{box-sizing:border-box;min-width:0}
@@ -48,25 +48,35 @@ a{color:inherit;text-decoration:none}
 
 <style>
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--cw)) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start;position:relative}
-.side{position:relative;display:flex;flex-direction:column;gap:70px;padding-top:40px;opacity:.32;pointer-events:none;will-change:transform}
-.side.r{padding-top:220px}
-.sb{position:relative;margin:0}
-.sb .fr{border:1.5px solid rgba(236,231,221,.75);border-radius:3px;aspect-ratio:16/9;overflow:hidden;background:rgba(255,255,255,.02)}
-.sb video{display:block;width:100%;height:100%;object-fit:cover}
-.sb img,.sb svg{display:block;width:100%;height:100%;object-fit:cover}
+.side{position:relative;align-self:stretch;pointer-events:none}
+.sb{position:absolute;margin:0;opacity:.4}
+.sb svg{display:block;width:100%;height:auto;border:1.5px solid rgba(236,231,221,.75);border-radius:3px;background:rgba(255,255,255,.02)}
+.sb svg .f{fill:#0D0D0E}
+.sb text{font-family:Montserrat,sans-serif;font-weight:600;fill:#0D0D0E;paint-order:stroke;stroke-width:2.8}
+.sb .ar{font-family:Cairo,sans-serif;font-weight:800;direction:rtl}
+.sb .cn{font-family:'Bebas Neue',sans-serif;font-weight:400}
+.sb .se{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-style:italic}
+.sb .sm{stroke:none;fill:#ECE7DD}
 .sb figcaption{font:500 22px/1.2 Caveat,cursive;color:var(--ink);margin-top:6px}
-.sb:nth-child(odd){transform:rotate(-2.2deg)}.sb:nth-child(even){transform:rotate(1.8deg) translateX(18px)}
+.side .mini{opacity:.3}
 .mini{border:1.5px solid rgba(236,231,221,.6);border-radius:4px;padding:8px;display:grid;gap:4px}
 .mini div{display:flex;gap:3px;height:14px}
 .mini i{background:rgba(198,255,61,.55);border-radius:2px}
 .mini .a i{background:rgba(45,160,120,.6)}
 .list{display:flex;flex-direction:column;gap:80px}
 .vid .box{position:relative;aspect-ratio:var(--r);border-radius:20px;overflow:hidden;background:#121215;border:1px solid var(--line)}
-.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .vid .info{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;flex-wrap:wrap}
 .vid h2{margin:0;font:clamp(30px,3vw,40px)/1 'Bebas Neue',sans-serif}
 .vid .info p{margin:0;color:var(--soft);font-size:14px}
 .vid .m{color:var(--lime)}
+.yt{display:flex;align-items:center;gap:14px;margin-top:18px;padding:9px 20px 9px 9px;border:1px solid #3A5512;border-radius:99px;background:linear-gradient(90deg,rgba(198,255,61,.14),rgba(198,255,61,.03));transition:border-color .25s,background .25s}
+.yt .pl{flex:none;width:42px;height:42px;border-radius:50%;background:var(--lime);color:#0B0B0C;display:grid;place-items:center;transition:transform .25s}
+.yt svg{width:22px;height:22px}
+.yt b{font:400 26px/1 'Bebas Neue',sans-serif;letter-spacing:.5px;padding-top:3px}
+.yt .ln{margin-left:auto;font:500 13px 'JetBrains Mono',monospace;color:var(--soft);white-space:nowrap}
+.yt:hover,.yt:focus-visible{border-color:var(--lime);background:rgba(198,255,61,.2)}
+.yt:hover .pl{transform:scale(1.08)}
 .ph{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#1c2610,#101012 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden}
 .ph::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(198,255,61,.07) 50%,transparent 60%);animation:sw 2.6s linear infinite}
 @keyframes sw{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
@@ -80,7 +90,6 @@ a{color:inherit;text-decoration:none}
 .rv.in{opacity:1;transform:none}
 @media(max-width:900px){.stage{grid-template-columns:1fr}.side{display:none}}
 </style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="edge" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/><feComponentTransfer><feFuncR type="linear" slope="5"/><feFuncG type="linear" slope="5"/><feFuncB type="linear" slope="5"/></feComponentTransfer><feColorMatrix type="matrix" values="0 0 0 0 .93 0 0 0 0 .9 0 0 0 0 .86 1 1 1 0 0"/></filter></svg>
 <section class="w"><div class="stage" id="stage">
 <aside class="side l" id="sl" aria-hidden="true"></aside>
 <div class="list" id="list"></div>
@@ -110,41 +119,32 @@ a{color:inherit;text-decoration:none}
 <div id="tl" aria-label="Videos on this page"><span class="tlg" id="tlg"></span><div class="t" data-k="V1" id="v1"></div><div id="ph"></div></div>
 
 <script src="videos.js"></script>
+<script src="boards.js"></script>
 <script>
 {
-const $=s=>document.querySelector(s),U=WHU,keys=['medical','education','sports','realestate','longform'];
+const $=s=>document.querySelector(s),U=WHU,keys=['medical','education','fitness','ads','longform'];
 $('#lg').innerHTML=U.logo;$('#tlg').innerHTML=U.logo;
-/* hand-drawn storyboard panel used until real frames exist */
-const shots=['CU','MS','WS','OTS','ECU','INSERT'];
-const panel=(i)=>{const r=n=>(Math.sin(i*9.1+n*3.7)*2).toFixed(1),s=shots[i%6];let g='';
-if(s=='CU'||s=='ECU'){const k=s=='ECU'?1.5:1;g=`<ellipse cx="${160+ +r(1)}" cy="${80*k}" rx="${38*k}" ry="${46*k}"/><path d="M${160-30*k} ${72*k}q15 -8 26 0M${160+4*k} ${72*k}q15 -8 26 0"/><path d="M${150} ${108*k}q10 6 20 0"/><path d="M${60} 180q100 -${50*k} 200 0"/>`}
-else if(s=='MS'||s=='OTS'){g=`<circle cx="${s=='OTS'?200:160}" cy="62" r="24"/><path d="M${s=='OTS'?150:110} 180q0 -80 50 -86q50 6 50 86"/>${s=='OTS'?'<path d="M10 180q10 -110 70 -120q50 10 50 120" stroke-dasharray="5 4"/>':''}<path d="M240 40l40 0m-8 -6l8 6l-8 6"/>`}
-else if(s=='WS'){g=`<path d="M0 120q80 -10 160 -4t160 0"/><circle cx="${120+ +r(2)*5}" cy="96" r="7"/><path d="M${120+ +r(2)*5} 103v18m-9 -12h18m-14 26l5 -14l5 14"/><rect x="200" y="60" width="70" height="60"/><path d="M40 30l30 0m-6 -5l6 5l-6 5" />`}
-else{g=`<rect x="90" y="50" width="140" height="80" rx="8"/><path d="M110 70h100M110 90h70M110 110h85"/><path d="M60 20l200 140" stroke-dasharray="4 6"/>`}
-return `<svg viewBox="0 0 320 180" fill="none" stroke="#ECE7DD" stroke-width="1.8" stroke-linecap="round">${g}</svg>`};
-const notes=['hook in 1 sec','push in on face','cut on the beat','B-roll insert','title pops here','J-cut to VO','speed ramp','end card'];
 const mini=()=>`<div class="mini"><div>${[3,1,4,2,3].map(f=>`<i style="flex:${f}"></i>`).join('')}</div><div>${[2,3,1,4,2].map(f=>`<i style="flex:${f}"></i>`).join('')}</div><div class="a">${[5,2,4].map(f=>`<i style="flex:${f}"></i>`).join('')}</div></div>`;
 let io;
 const render=()=>{const k=keys.includes(location.hash.slice(1))?location.hash.slice(1):'medical',c=WH[k];
 document.title=`Wael Hany — ${c.name}`;$('#eb').textContent=`Work · ${c.short}`;$('#ttl').textContent=c.name;$('#ln').textContent=c.line;
 $('#cats').innerHTML=keys.map(x=>`<a href="#${x}" class="${x==k?'on':''}">${WH[x].name}</a>`).join('');
 const nk=keys[(keys.indexOf(k)+1)%keys.length];$('#next').textContent=WH[nk].name+' →';$('#next').href='#'+nk;
-document.documentElement.style.setProperty('--cw',c.ratio=='9/16'?'420px':'820px');
-$('#list').innerHTML=c.items.map((v,i)=>`<article class="vid rv" id="sc${i}"><div class="box" style="--r:${c.ratio}">${v.src?`<video src="${v.src}" controls playsinline preload="metadata"></video>`:'<div class="ph"><span class="ph-tc">00:00:00:00</span><span class="ph-bars">'+'<i></i>'.repeat(7)+'</span><span class="ph-t">Video coming soon</span></div>'}</div><div class="info"><div><span class="m">SC ${U.pad(i+1)}</span><h2>${v.title}</h2></div><p>${v.client} · ${v.platform}</p></div></article>`).join('');
-const n=Math.max(3,c.items.length*2);
-const side=(off)=>Array.from({length:n},(_,i)=>{const j=i*2+off;return (j%5==3)?mini():`<figure class="sb" data-j="${j}"><div class="fr">${panel(j)}</div><figcaption>SC ${U.pad(j+1)} · ${shots[j%6]} — ${notes[j%8]}</figcaption></figure>`}).join('');
-$('#sl').innerHTML=side(0);$('#sr').innerHTML=side(1);
-const srcs=c.items.map(v=>v.src).filter(Boolean);
-$('#note').textContent=srcs.length?'':'Videos and storyboard frames appear here as soon as the real files are added.';
-if(srcs.length){document.querySelectorAll('.sb').forEach(f=>{const j=+f.dataset.j;f.querySelector('.fr').innerHTML=U.sketch(srcs[j%srcs.length],[1.5,4,7,10.5][j%4])})}
+document.documentElement.style.setProperty('--cw',c.items.every(v=>(v.ratio||c.ratio)=='9/16')?'420px':'820px');
+$('#list').innerHTML=c.items.map((v,i)=>`<article class="vid rv" id="sc${i}"><div class="box" style="--r:${v.ratio||c.ratio}">${v.src?`<video src="${v.src}" poster="${U.cover(v.src)}" controls playsinline preload="metadata"></video>`:'<div class="ph"><span class="ph-tc">00:00:00:00</span><span class="ph-bars">'+'<i></i>'.repeat(7)+'</span><span class="ph-t">Video coming soon</span></div>'}</div><div class="info"><div><span class="m">SC ${U.pad(i+1)}</span><h2>${v.title}</h2></div><p>${v.client} · ${v.platform}</p></div>${v.youtube?`<a class="yt" href="${v.youtube}" target="_blank" rel="noopener" aria-label="Full video on YouTube: ${v.title}"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><b>Full video</b><span class="ln">${v.full?v.full+' · ':''}YouTube</span></a>`:''}</article>`).join('');
+const shots=U.shots(k);
+/* loose, uneven placement: w = width in % of the margin, x = 0 left … 1 right, dy = nudge in %, r = tilt */
+const spots=[{w:74,x:.15,dy:0,r:-2.2},{w:66,x:.9,dy:1,r:1.8},{w:64,x:.9,dy:1,r:1.6},{w:74,x:.4,dy:-1,r:-1.8},{w:70,x:.3,dy:-1,r:-1.4},{w:64,x:.7,dy:-1,r:2.2}];
+const side=odd=>shots.map((s,i)=>{if(i%2!=odd)return '';const p=spots[i%6],q=s.v[0]>s.v[1]?{...p,w:Math.min(96,p.w*1.3)}:shots.length<4?{...p,w:p.w*.76}:p;return `<figure class="sb" style="width:${q.w}%;left:${(100-q.w)*p.x}%;top:${Math.max(0,i/shots.length*(shots.length<4?88:98)+p.dy)}%;transform:rotate(${p.r}deg)"><svg viewBox="0 0 ${s.v[0]} ${s.v[1]}" fill="none" stroke="#ECE7DD" stroke-width="${s.v[0]>s.v[1]?1:1.5}" stroke-linecap="round" stroke-linejoin="round">${s.d}</svg><figcaption>SC ${U.pad(i+1)} · ${s.s} — ${s.n}</figcaption></figure>`}).join('');
+$('#sl').innerHTML=shots.length?side(0):mini();$('#sr').innerHTML=shots.length?side(1):mini();
+$('#note').textContent=c.items.some(v=>v.src)?'':'Videos and storyboards appear here as soon as the real files are added.';
 $('#v1').innerHTML=c.items.map((v,i)=>`<button data-v="sc${i}">SC ${U.pad(i+1)} · ${v.title}</button>`).join('');
 $('#v1').querySelectorAll('button').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.v).scrollIntoView({behavior:'smooth',block:'center'}));
 io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle('in',en.isIntersecting)),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>o!==v&&o.pause())));
 scrollTo(0,0);onS()};
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const onS=()=>{const st=$('#stage'),top=st.offsetTop,y=scrollY;if(!reduce){$('#sl').style.transform=`translateY(${(y-top)*-.18}px)`;$('#sr').style.transform=`translateY(${(y-top)*.12}px)`}
+const onS=()=>{const y=scrollY;
 const max=document.documentElement.scrollHeight-innerHeight,p=max>0?y/max:0,tl=$('#tl');$('#ph').style.left=(54+(tl.clientWidth-68)*p)+'px';
 const mid=y+innerHeight/2;$('#v1').querySelectorAll('button').forEach(b=>{const e=document.getElementById(b.dataset.v);b.classList.toggle('on',mid>=e.offsetTop&&mid<e.offsetTop+e.offsetHeight+80)})};
 addEventListener('scroll',onS,{passive:true});addEventListener('hashchange',render);render();
