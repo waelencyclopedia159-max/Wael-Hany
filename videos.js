@@ -56,10 +56,10 @@ window.WH = {
     line: 'YouTube videos, podcasts and courses where the story has room to breathe.',
     reel: ['reels/longform.mp4'],
     items: [
-      { src: 'videos/intro-washeek.mp4', title: 'State budget explainer', client: 'Ministry of Labour, Oman', platform: 'Before & after', ratio: '9/16' },
-      { src: 'videos/mad-cow.mp4', title: 'Mad cow disease: the prion story', client: 'VET115', platform: 'Before & after', ratio: '9/16', youtube: 'https://www.youtube.com/watch?v=KB3BHPceV9s', full: '8:18' },
       { src: 'videos/pancreas.mp4', title: 'Growing a pancreas in a pig', client: 'VET115', platform: 'Before & after', ratio: '9/16', youtube: 'https://www.youtube.com/watch?v=i7VAUNp78mU', full: '8:54' },
-      { src: 'videos/pig-virus.mp4', title: 'The virus inside the pig', client: 'VET115', platform: 'Before & after', ratio: '9/16', youtube: 'https://www.youtube.com/watch?v=i7VAUNp78mU', full: '8:54' }
+      { src: 'videos/pig-virus.mp4', title: 'The virus inside the pig', client: 'VET115', platform: 'Before & after', ratio: '9/16', youtube: 'https://www.youtube.com/watch?v=i7VAUNp78mU', full: '8:54' },
+      { src: 'videos/mad-cow.mp4', title: 'Mad cow disease: the prion story', client: 'VET115', platform: 'Before & after', ratio: '9/16', youtube: 'https://www.youtube.com/watch?v=KB3BHPceV9s', full: '8:18' },
+      { src: 'videos/intro-washeek.mp4', title: 'State budget explainer', client: 'Ministry of Labour, Oman', platform: 'Before & after', ratio: '9/16' }
     ]
   }
 };
