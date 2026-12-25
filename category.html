@@ -139,7 +139,7 @@ a{color:inherit;text-decoration:none}
 <script src="player.js"></script>
 <script>
 {
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,glide=window.Lenis&&!calm?new Lenis({lerp:.11,wheelMultiplier:1,autoRaf:true}):null;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,glide=window.Lenis&&!calm?new Lenis({lerp:.11,wheelMultiplier:.8,autoRaf:true}):null;
 const $=s=>document.querySelector(s),U=WHU,keys=['medical','education','fitness','ads','longform'];
 $('#lg').innerHTML=U.logo;$('#tlg').innerHTML=U.logo;
 const mini=()=>`<div class="mini"><div>${[3,1,4,2,3].map(f=>`<i style="flex:${f}"></i>`).join('')}</div><div>${[2,3,1,4,2].map(f=>`<i style="flex:${f}"></i>`).join('')}</div><div class="a">${[5,2,4].map(f=>`<i style="flex:${f}"></i>`).join('')}</div></div>`;
