@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wael Hany — Video Editor</title>
+<script>/* refresh starts at the top; Back still returns to where you were */try{const n=performance.getEntriesByType('navigation')[0],r=!!n&&n.type==='reload';history.scrollRestoration=r?'manual':'auto';if(r&&location.hash)history.replaceState(null,'',location.pathname+location.search);if(r){const z=()=>scrollTo(0,0);z();addEventListener('DOMContentLoaded',z)}}catch(e){}</script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
@@ -171,8 +172,11 @@ a{color:inherit;text-decoration:none}
 <style>
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .tile{position:relative;display:block;border-radius:22px;overflow:hidden;background:#121215;border:1px solid var(--line);transition:border-color .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
-.tile:hover,.tile:focus-visible{border-color:var(--lime)}
-.tile.in:hover{transform:translateY(-6px)}
+.tile.up{transition-delay:var(--d,0s)}
+.tile.rdy{transition:transform .28s cubic-bezier(.2,.8,.2,1);transition-delay:0s}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--lime);opacity:0;transition:opacity .16s;pointer-events:none;z-index:3}
+.tile:hover::after,.tile:focus-visible::after{opacity:1;transition-duration:.05s}
+.tile.rdy:hover{transform:translateY(-6px)}
 .tile .box{aspect-ratio:9/16;position:relative}
 .tile.wide{grid-column:1/-1}
 .tile.wide .box{aspect-ratio:788/432}
@@ -256,7 +260,7 @@ $('#lg2').innerHTML=U.logo;
 const svc=[['Short-form reels','Hooks in the first second, pacing built for retention on Instagram, TikTok and Shorts.'],['Long-form video','YouTube videos, podcasts and courses cut to keep the story moving.'],['Motion graphics','Titles, captions and animated graphics in After Effects that match your brand.'],['Colour & finishing','Colour correction, sound clean-up and exports for every platform.']];
 $('#svc').innerHTML=svc.map((s,i)=>`<div style="transition-delay:${.35+i*.12}s">${U.logo}<span class="m">${['IN','CUT','KEY','OUT'][i]}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join('');
 const cats=['medical','education','fitness','ads','longform'];
-$('#grid').innerHTML=cats.map((k,i)=>{const c=WH[k];return `<a class="tile up${k=='longform'?' wide':''}" href="category.html#${k}" style="transition-delay:${i*.1}s"><div class="box" data-reel="${k}"></div><div class="cap"><div><h3>${c.name}</h3><p>${(n=>n?`${n} video${n==1?'':'s'}`:'Coming soon')(c.items.filter(x=>x.src).length)} · ${c.short}</p></div><span class="arrow" aria-hidden="true">→</span></div></a>`}).join('');
+$('#grid').innerHTML=cats.map((k,i)=>{const c=WH[k];return `<a class="tile up${k=='longform'?' wide':''}" href="category.html#${k}" style="--d:${i*.1}s"><div class="box" data-reel="${k}"></div><div class="cap"><div><h3>${c.name}</h3><p>${(n=>n?`${n} video${n==1?'':'s'}`:'Coming soon')(c.items.filter(x=>x.src).length)} · ${c.short}</p></div><span class="arrow" aria-hidden="true">→</span></div></a>`}).join('');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,rio=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.2}),near2=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.preload='auto';near2.unobserve(en.target)}}),{rootMargin:'100% 0px'});
 document.querySelectorAll('[data-reel]').forEach(b=>{const v=U.reel(b,b.dataset.reel,false);if(!v)return;if(!still){near2.observe(v);rio.observe(v);return}const t=b.closest('.tile');t.addEventListener('mouseenter',()=>v.play().catch(()=>{}));t.addEventListener('mouseleave',()=>v.pause())});
 const exp=[['2022','Junior Video Editor','Educational videos for teachers and learning platforms, plus freelance projects.'],['2023','Video Editor','Two content production companies and a media agency: medical, sports and AI videos.'],['2024','Video Editor','10+ clients from the UAE, Kuwait and Saudi Arabia; Social Month Media and KFM Agency.'],['2025','Video Editor','Digitalouco and Viral Mates: led editing, motion and creative direction.'],['2026','Video Editor','Full-time at Viral Mates, freelance with Idea Media: 18 clients, concept to delivery.']];
@@ -287,7 +291,7 @@ const start=()=>document.body.classList.add('go');
 let lf=0;const lt=setInterval(()=>{lf+=3;$('#ltc').textContent=U.tc(lf);if(lf>=60){clearInterval(lt);$('#load').classList.add('out');setTimeout(()=>{start();$('#load').remove()},700)}},40);
 let seen=false;try{seen=!!sessionStorage.getItem('wh-seen');sessionStorage.setItem('wh-seen','1')}catch(e){}
 if(reduce||seen){clearInterval(lt);$('#load').remove();start()}
-const io=new IntersectionObserver(es=>es.forEach(en=>{const t=en.target;if(en.isIntersecting&&en.intersectionRatio>=.15){t.classList.add('in');if(t.classList.contains('tile'))io.unobserve(t)}else if(!en.isIntersecting)t.classList.remove('in')}),{threshold:[0,.15]});
+const io=new IntersectionObserver(es=>es.forEach(en=>{const t=en.target;if(en.isIntersecting&&en.intersectionRatio>=.15){t.classList.add('in');if(t.classList.contains('tile')){io.unobserve(t);setTimeout(()=>t.classList.add('rdy'),1300)}}else if(!en.isIntersecting)t.classList.remove('in')}),{threshold:[0,.15]});
 document.querySelectorAll('.rv,.up').forEach(el=>io.observe(el));
 const hio=new IntersectionObserver(es=>es.forEach(en=>{if(!document.getElementById('load')&&en.isIntersecting)document.body.classList.add('go')}),{threshold:.2});
 hio.observe(document.getElementById('top'));
