@@ -29,7 +29,7 @@ a{color:inherit;text-decoration:none}
 </head>
 <body>
 <style>
-.top{position:sticky;top:0;z-index:30;background:rgba(11,11,12,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:30;background:rgba(11,11,12,.95);border-bottom:1px solid var(--line)}
 .top .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font:24px 'Bebas Neue',sans-serif;letter-spacing:1px}
 .brand svg{width:38px;height:24px}
@@ -124,20 +124,22 @@ a{color:inherit;text-decoration:none}
 </section>
 <div id="tl" aria-label="Videos on this page"><span class="tlg" id="tlg"></span><div class="t" data-k="V1" id="v1"></div><div id="ph"></div></div>
 
+<script src="lenis.min.js"></script>
 <script src="videos.js"></script>
 <script src="boards.js"></script>
 <script>
 {
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,glide=window.Lenis&&!calm?new Lenis({lerp:.11,wheelMultiplier:1,autoRaf:true}):null;
 const $=s=>document.querySelector(s),U=WHU,keys=['medical','education','fitness','ads','longform'];
 $('#lg').innerHTML=U.logo;$('#tlg').innerHTML=U.logo;
 const mini=()=>`<div class="mini"><div>${[3,1,4,2,3].map(f=>`<i style="flex:${f}"></i>`).join('')}</div><div>${[2,3,1,4,2].map(f=>`<i style="flex:${f}"></i>`).join('')}</div><div class="a">${[5,2,4].map(f=>`<i style="flex:${f}"></i>`).join('')}</div></div>`;
-let io;
+let io,near,marks=[],max=1,trk=0;
 const render=()=>{const k=keys.includes(location.hash.slice(1))?location.hash.slice(1):'medical',c=WH[k];
 document.title=`Wael Hany — ${c.name}`;$('#eb').textContent=`Work · ${c.short}`;$('#ttl').textContent=c.name;$('#ln').textContent=c.line;
 $('#cats').innerHTML=keys.map(x=>`<a href="#${x}" class="${x==k?'on':''}">${WH[x].name}</a>`).join('');
 const nk=keys[(keys.indexOf(k)+1)%keys.length];$('#next').textContent=WH[nk].name+' →';$('#next').href='#'+nk;
 document.documentElement.style.setProperty('--cw',c.items.every(v=>(v.ratio||c.ratio)=='9/16')?'420px':'820px');
-$('#list').innerHTML=c.items.map((v,i)=>`<article class="vid rv" id="sc${i}"><div class="box" style="--r:${v.ratio||c.ratio}">${v.src?`<video src="${v.src}" poster="${U.cover(v.src)}" controls playsinline preload="metadata"></video>`:'<div class="ph"><span class="ph-tc">00:00:00:00</span><span class="ph-bars">'+'<i></i>'.repeat(7)+'</span><span class="ph-t">Video coming soon</span></div>'}</div><div class="info"><div><span class="m">SC ${U.pad(i+1)}</span><h2>${v.title}</h2></div><p>${v.client} · ${v.platform}</p></div>${v.youtube?`<a class="yt" href="${v.youtube}" target="_blank" rel="noopener" aria-label="Full video on YouTube: ${v.title}"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><b>Full video</b><span class="ln">${v.full?v.full+' · ':''}YouTube</span></a>`:''}</article>`).join('');
+$('#list').innerHTML=c.items.map((v,i)=>`<article class="vid rv" id="sc${i}"><div class="box" style="--r:${v.ratio||c.ratio}">${v.src?`<video src="${v.src}" poster="${U.cover(v.src)}" controls playsinline preload="none"></video>`:'<div class="ph"><span class="ph-tc">00:00:00:00</span><span class="ph-bars">'+'<i></i>'.repeat(7)+'</span><span class="ph-t">Video coming soon</span></div>'}</div><div class="info"><div><span class="m">SC ${U.pad(i+1)}</span><h2>${v.title}</h2></div><p>${v.client} · ${v.platform}</p></div>${v.youtube?`<a class="yt" href="${v.youtube}" target="_blank" rel="noopener" aria-label="Full video on YouTube: ${v.title}"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><b>Full video</b><span class="ln">${v.full?v.full+' · ':''}YouTube</span></a>`:''}</article>`).join('');
 const shots=U.shots(k);
 /* loose, uneven placement: w = width in % of the margin, x = 0 left … 1 right, dy = nudge in %, r = tilt */
 const spots=[{w:74,x:.15,dy:0,r:-2.2},{w:66,x:.9,dy:1,r:1.8},{w:64,x:.9,dy:1,r:1.6},{w:74,x:.4,dy:-1,r:-1.8},{w:70,x:.3,dy:-1,r:-1.4},{w:64,x:.7,dy:-1,r:2.2}];
@@ -145,15 +147,16 @@ const side=odd=>shots.map((s,i)=>{if(i%2!=odd)return '';const p=spots[i%6],q=s.v
 $('#sl').innerHTML=shots.length?side(0):mini();$('#sr').innerHTML=shots.length?side(1):mini();
 $('#note').textContent=c.items.some(v=>v.src)?'':'Videos and storyboards appear here as soon as the real files are added.';
 $('#v1').innerHTML=c.items.map((v,i)=>`<button data-v="sc${i}">SC ${U.pad(i+1)} · ${v.title}</button>`).join('');
-$('#v1').querySelectorAll('button').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.v).scrollIntoView({behavior:'smooth',block:'center'}));
-io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle('in',en.isIntersecting)),{threshold:.12});
+$('#v1').querySelectorAll('button').forEach(b=>b.onclick=()=>{const e=document.getElementById(b.dataset.v),r=e.getBoundingClientRect(),y=Math.max(0,r.top+scrollY-Math.max(84,(innerHeight-r.height)/2));glide?glide.scrollTo(y,{duration:1.1}):scrollTo({top:y,behavior:calm?'auto':'smooth'})});
+io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08});near&&near.disconnect();near=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.preload='metadata';near.unobserve(en.target)}}),{rootMargin:'80% 0px'});document.querySelectorAll('.vid video').forEach(v=>near.observe(v));
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>o!==v&&o.pause())));
-scrollTo(0,0);onS()};
+glide?glide.scrollTo(0,{immediate:true,force:true}):scrollTo(0,0);measure()};
+const measure=()=>{max=document.documentElement.scrollHeight-innerHeight;trk=$('#tl').clientWidth-68;marks=[...$('#v1').children].map(b=>{const r=document.getElementById(b.dataset.v).getBoundingClientRect();return [b,r.top+scrollY,r.bottom+scrollY+80]});onS()};
 const onS=()=>{const y=scrollY;
-const max=document.documentElement.scrollHeight-innerHeight,p=max>0?y/max:0,tl=$('#tl');$('#ph').style.left=(54+(tl.clientWidth-68)*p)+'px';
-const mid=y+innerHeight/2;$('#v1').querySelectorAll('button').forEach(b=>{const e=document.getElementById(b.dataset.v);b.classList.toggle('on',mid>=e.offsetTop&&mid<e.offsetTop+e.offsetHeight+80)})};
-addEventListener('scroll',onS,{passive:true});addEventListener('hashchange',render);render();
+const p=max>0?y/max:0;$('#ph').style.transform=`translate3d(${trk*p}px,0,0)`;
+const mid=y+innerHeight/2;for(const [b,a,z] of marks){const on=mid>=a&&mid<z;if(b._on!==on){b._on=on;b.classList.toggle('on',on)}}};
+let sR=0;addEventListener('scroll',()=>{if(!sR)sR=requestAnimationFrame(()=>{sR=0;onS()})},{passive:true});addEventListener('hashchange',render);addEventListener('resize',measure);addEventListener('load',measure);render();let docH=0;new ResizeObserver(()=>{const h=document.documentElement.scrollHeight;if(h!==docH){docH=h;measure()}}).observe(document.body);
 }
 </script>
 </body>

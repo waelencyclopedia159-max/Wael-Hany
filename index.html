@@ -35,7 +35,7 @@ a{color:inherit;text-decoration:none}
 #load{position:fixed;inset:0;background:#000;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:clip-path .7s cubic-bezier(.8,0,.2,1)}
 #load b{font:500 clamp(38px,7vw,86px) 'JetBrains Mono',monospace;color:var(--lime)}
 #load.out{clip-path:inset(0 0 100% 0)}
-.top{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(11,11,12,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(11,11,12,.95);border-bottom:1px solid var(--line)}
 .top .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font:24px 'Bebas Neue',sans-serif;letter-spacing:1px}
 .brand svg{width:38px;height:24px}
@@ -242,12 +242,14 @@ a{color:inherit;text-decoration:none}
 </style>
 <div id="tl" aria-label="Page timeline"><span class="tlg" id="tlg"></span><div class="t" data-k="V1" id="v1"></div><div id="ph"></div></div>
 
+<script src="lenis.min.js"></script>
 <script src="videos.js"></script>
 <script>
 {
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,glide=window.Lenis&&!calm?new Lenis({lerp:.11,wheelMultiplier:1,autoRaf:true}):null;
 const $=s=>document.querySelector(s),U=WHU;
 $('#lg1').innerHTML=U.logo;$('#tlg').innerHTML=U.logo;
-const goTo=id=>{const el=document.getElementById(id);if(!el)return;const y=id=='top'?0:el.getBoundingClientRect().top+scrollY-76;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const goTo=id=>{const el=document.getElementById(id);if(!el)return;const y=id=='top'?0:el.getBoundingClientRect().top+scrollY-76;glide?glide.scrollTo(y,{duration:1.1}):scrollTo({top:y,behavior:calm?'auto':'smooth'})};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id))return;e.preventDefault();goTo(id)});
 $('#lg0').innerHTML=U.logo;
 $('#lg2').innerHTML=U.logo;
@@ -255,8 +257,8 @@ const svc=[['Short-form reels','Hooks in the first second, pacing built for rete
 $('#svc').innerHTML=svc.map((s,i)=>`<div style="transition-delay:${.35+i*.12}s">${U.logo}<span class="m">${['IN','CUT','KEY','OUT'][i]}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join('');
 const cats=['medical','education','fitness','ads','longform'];
 $('#grid').innerHTML=cats.map((k,i)=>{const c=WH[k];return `<a class="tile up${k=='longform'?' wide':''}" href="category.html#${k}" style="transition-delay:${i*.1}s"><div class="box" data-reel="${k}"></div><div class="cap"><div><h3>${c.name}</h3><p>${(n=>n?`${n} video${n==1?'':'s'}`:'Coming soon')(c.items.filter(x=>x.src).length)} · ${c.short}</p></div><span class="arrow" aria-hidden="true">→</span></div></a>`}).join('');
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches,rio=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){v.play().catch(()=>{})}else{v.pause();v.currentTime=0}}),{threshold:.25});
-document.querySelectorAll('[data-reel]').forEach(b=>{const v=U.reel(b,b.dataset.reel,false);if(!v)return;if(!still){rio.observe(v);return}const t=b.closest('.tile');t.addEventListener('mouseenter',()=>v.play().catch(()=>{}));t.addEventListener('mouseleave',()=>v.pause())});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,rio=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.2}),near2=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.preload='auto';near2.unobserve(en.target)}}),{rootMargin:'100% 0px'});
+document.querySelectorAll('[data-reel]').forEach(b=>{const v=U.reel(b,b.dataset.reel,false);if(!v)return;if(!still){near2.observe(v);rio.observe(v);return}const t=b.closest('.tile');t.addEventListener('mouseenter',()=>v.play().catch(()=>{}));t.addEventListener('mouseleave',()=>v.pause())});
 const exp=[['2022','Junior Video Editor','Educational videos for teachers and learning platforms, plus freelance projects.'],['2023','Video Editor','Two content production companies and a media agency: medical, sports and AI videos.'],['2024','Video Editor','10+ clients from the UAE, Kuwait and Saudi Arabia; Social Month Media and KFM Agency.'],['2025','Video Editor','Digitalouco and Viral Mates: led editing, motion and creative direction.'],['2026','Video Editor','Full-time at Viral Mates, freelance with Idea Media: 18 clients, concept to delivery.']];
 const xs=[10,30,50,70,90];
 $('#yrs').innerHTML=exp.map((e,i)=>`<button data-i="${i}" style="left:${xs[i]}%">${e[0]}</button>`).join('');
@@ -278,28 +280,28 @@ ru.addEventListener('pointerup',()=>{if(!ru.onpointermove)return;ru.onpointermov
 $('#yrs').querySelectorAll('button').forEach(b=>b.onclick=()=>snapTo(+b.dataset.i));
 $('#cards').querySelectorAll('.card').forEach(c=>c.onclick=()=>snapTo(+c.dataset.i));
 ru.addEventListener('keydown',e=>{const n=near(pos);if(e.key=='ArrowRight'){e.preventDefault();snapTo(Math.min(4,n+1))}if(e.key=='ArrowLeft'){e.preventDefault();snapTo(Math.max(0,n-1))}});
-const tlS=()=>{if(manual)return;const r=$('#experience').getBoundingClientRect();let p=(innerHeight*.8-r.top)/(r.height*.75);p=Math.max(0,Math.min(1,p));draw(4+p*86)};
+let exT=0,exH=1,exP=-1;const exM=()=>{const r=$('#experience').getBoundingClientRect();exT=r.top+scrollY;exH=r.height;exP=-1};exM();const tlS=()=>{if(manual)return;let p=(innerHeight*.8-(exT-scrollY))/(exH*.75);p=Math.max(0,Math.min(1,p));if(p===exP)return;exP=p;draw(4+p*86)};
 let tlR=0;addEventListener('scroll',()=>{if(!tlR)tlR=requestAnimationFrame(()=>{tlR=0;tlS()})},{passive:true});tlS();
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const start=()=>document.body.classList.add('go');
 let lf=0;const lt=setInterval(()=>{lf+=3;$('#ltc').textContent=U.tc(lf);if(lf>=60){clearInterval(lt);$('#load').classList.add('out');setTimeout(()=>{start();$('#load').remove()},700)}},40);
 let seen=false;try{seen=!!sessionStorage.getItem('wh-seen');sessionStorage.setItem('wh-seen','1')}catch(e){}
 if(reduce||seen){clearInterval(lt);$('#load').remove();start()}
-const io=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle('in',en.isIntersecting)),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(en=>{const t=en.target;if(en.isIntersecting&&en.intersectionRatio>=.15){t.classList.add('in');if(t.classList.contains('tile'))io.unobserve(t)}else if(!en.isIntersecting)t.classList.remove('in')}),{threshold:[0,.15]});
 document.querySelectorAll('.rv,.up').forEach(el=>io.observe(el));
-const hio=new IntersectionObserver(es=>es.forEach(en=>{if(!document.getElementById('load'))document.body.classList.toggle('go',en.isIntersecting)}),{threshold:.2});
+const hio=new IntersectionObserver(es=>es.forEach(en=>{if(!document.getElementById('load')&&en.isIntersecting)document.body.classList.add('go')}),{threshold:.2});
 hio.observe(document.getElementById('top'));
 const cio=new IntersectionObserver(es=>es.forEach(en=>{const el=en.target,n=+el.dataset.n;clearInterval(el._t);if(!en.isIntersecting){el.textContent=0;return}let k=0;el._t=setInterval(()=>{k=Math.min(n,k+Math.ceil(n/25));el.textContent=k;if(k>=n)clearInterval(el._t)},60)}),{threshold:.6});
 document.querySelectorAll('b[data-n]').forEach(el=>cio.observe(el));
 const secs=[['experience','Experience'],['services','What I do'],['work','Work'],['contact','Contact']];
 const v1=$('#v1'),tl=$('#tl'),ph=$('#ph');
-let range=[0,1];
-const build=()=>{const els=secs.map(s=>document.getElementById(s[0]));const a=els[0].offsetTop,z=document.documentElement.scrollHeight;range=[a-innerHeight*.5,z-innerHeight];
+let range=[0,1],marks=[],trk=0;
+const build=()=>{exM();const els=secs.map(s=>document.getElementById(s[0]));const a=els[0].offsetTop,z=document.documentElement.scrollHeight;range=[a-innerHeight*.5,z-innerHeight];
 v1.innerHTML=secs.map((s,i)=>{const h=(i<3?els[i+1].offsetTop:z)-els[i].offsetTop;return `<button style="flex:${h}" data-s="${s[0]}">${s[1]}</button>`}).join('');
-tl.querySelectorAll('button').forEach(b=>b.onclick=()=>goTo(b.dataset.s));onS()};
-const onS=()=>{const p=Math.max(0,Math.min(1,(scrollY-range[0])/(range[1]-range[0])));ph.style.left=(54+(tl.clientWidth-68)*p)+'px';
-const mid=scrollY+innerHeight*.5;v1.querySelectorAll('button').forEach(b=>{const s=document.getElementById(b.dataset.s);b.classList.toggle('on',mid>=s.offsetTop&&mid<s.offsetTop+s.offsetHeight)})};
-let onR=0;addEventListener('scroll',()=>{if(!onR)onR=requestAnimationFrame(()=>{onR=0;onS()})},{passive:true});addEventListener('resize',build);addEventListener('load',build);build();
+tl.querySelectorAll('button').forEach(b=>b.onclick=()=>goTo(b.dataset.s));marks=[...v1.children].map((b,i)=>(r=>[b,r.top+scrollY,r.bottom+scrollY])(els[i].getBoundingClientRect()));trk=tl.clientWidth-68;onS();tlS()};
+const onS=()=>{const p=Math.max(0,Math.min(1,(scrollY-range[0])/(range[1]-range[0])));ph.style.transform=`translate3d(${trk*p}px,0,0)`;
+const mid=scrollY+innerHeight*.5;for(const [b,a,z] of marks){const on=mid>=a&&mid<z;if(b._on!==on){b._on=on;b.classList.toggle('on',on)}}};
+let onR=0;addEventListener('scroll',()=>{if(!onR)onR=requestAnimationFrame(()=>{onR=0;onS()})},{passive:true});addEventListener('resize',build);addEventListener('load',build);build();let docH=0;new ResizeObserver(()=>{const h=document.documentElement.scrollHeight;if(h!==docH){docH=h;build()}}).observe(document.body);
 }
 </script>
 </body>
