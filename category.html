@@ -71,8 +71,39 @@ a{color:inherit;text-decoration:none}
 .mini i{background:rgba(198,255,61,.55);border-radius:2px}
 .mini .a i{background:rgba(45,160,120,.6)}
 .list{display:flex;flex-direction:column;gap:80px}
-.vid .box{position:relative;aspect-ratio:var(--r);border-radius:20px;overflow:hidden;background:#121215;border:1px solid var(--line)}
+.vid .box{position:relative;border-radius:20px;overflow:hidden;background:#121215;border:1px solid var(--line)}
 .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.tp{display:flex;flex-direction:column;background:#121215;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.tp .scr{position:relative;aspect-ratio:var(--r);background:#000}
+.tp button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.tp svg{width:22px;height:22px;fill:currentColor;display:block}
+.tp .hit{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.tp .go{position:absolute;z-index:2;left:50%;top:50%;width:84px;height:76px;margin:-38px -42px;background:var(--lime);color:#0B0B0C;display:grid;place-items:center;pointer-events:none;transform:skewX(-14deg);transition:opacity .18s,transform .22s}
+.tp .go svg{width:36px;height:36px;transform:skewX(14deg)}
+.tp.on .go{opacity:0;transform:skewX(-14deg) scale(.75)}
+.tp .spin{position:absolute;z-index:2;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:var(--lime);opacity:0;pointer-events:none}
+.tp.on.wait .spin{opacity:1;transition:opacity .2s .2s;animation:tpr .8s linear infinite}
+@keyframes tpr{to{transform:rotate(1turn)}}
+.tp .row{display:flex;align-items:center;padding:0 8px;position:relative;min-height:44px}
+.tp .ib{width:44px;height:44px;display:grid;place-items:center;flex:none;transition:color .15s}
+.tp .ib:hover{color:var(--lime)}
+.tp .ib:focus-visible,.tp .trk:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+.tp .hit:focus-visible{outline:2px solid var(--lime);outline-offset:-4px}
+.tp .ib.hd{font:600 13px Montserrat,sans-serif;color:var(--dim)}
+.tp .ib.hd[aria-pressed=true]{color:var(--lime)}
+.tp .tc{position:absolute;left:50%;transform:translateX(-50%);color:var(--lime);font:500 15px 'JetBrains Mono',monospace}
+.tp .tc~.ib[data-a=mute]{margin-left:auto}
+.tp .trk{position:relative;margin:0 14px 12px;cursor:ew-resize;touch-action:pan-y;--s:4%}
+.tp .rul{display:block;height:18px;background:repeating-linear-gradient(90deg,rgba(236,231,221,.45) 0 1px,transparent 1px calc(var(--s)*5)) 0 100%/100% 9px no-repeat,repeating-linear-gradient(90deg,rgba(236,231,221,.22) 0 1px,transparent 1px var(--s)) 0 100%/100% 5px no-repeat}
+.tp .film{display:block;position:relative;aspect-ratio:1008/128;max-height:60px;background:#1a1a1e center/100% auto no-repeat;border-radius:3px;overflow:hidden}
+.tp .dn{position:absolute;inset:0;background:rgba(198,255,61,.09);transform-origin:left;transform:scaleX(0)}
+.tp .hd-line{position:absolute;inset:0;pointer-events:none}
+.tp .hd-line::before{content:"";position:absolute;left:-.5px;top:12px;bottom:-3px;width:1.5px;background:var(--lime)}
+.tp .hd-line svg{position:absolute;left:-6.5px;top:1px;width:13px;height:15px;color:var(--lime)}
+.tp:fullscreen{width:100%;height:100%}
+.tp:fullscreen .scr{flex:1;min-height:0;aspect-ratio:auto}
+.tp:fullscreen .row,.tp:fullscreen .trk{width:min(900px,calc(100% - 28px));align-self:center}
+.vid .box>.ph{position:relative;aspect-ratio:var(--r)}
 .vid .info{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;flex-wrap:wrap}
 .vid h2{margin:0;font:clamp(30px,3vw,40px)/1 'Bebas Neue',sans-serif}
 .vid .info p{margin:0;color:var(--soft);font-size:14px}
@@ -128,19 +159,22 @@ a{color:inherit;text-decoration:none}
 <script src="lenis.min.js"></script>
 <script src="videos.js"></script>
 <script src="boards.js"></script>
+<script src="player.js"></script>
 <script>
 {
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,glide=window.Lenis&&!calm?new Lenis({lerp:.11,wheelMultiplier:1,autoRaf:true}):null;
 const $=s=>document.querySelector(s),U=WHU,keys=['medical','education','fitness','ads','longform'];
 $('#lg').innerHTML=U.logo;$('#tlg').innerHTML=U.logo;
 const mini=()=>`<div class="mini"><div>${[3,1,4,2,3].map(f=>`<i style="flex:${f}"></i>`).join('')}</div><div>${[2,3,1,4,2].map(f=>`<i style="flex:${f}"></i>`).join('')}</div><div class="a">${[5,2,4].map(f=>`<i style="flex:${f}"></i>`).join('')}</div></div>`;
-let io,near,marks=[],max=1,trk=0;
+/* HD: true when videos/720 holds the lighter copies and videos/ the 1080p ones */
+const HD=true;
+let io,near,ready,marks=[],max=1,trk=0;
 const render=()=>{const k=keys.includes(location.hash.slice(1))?location.hash.slice(1):'medical',c=WH[k];
 document.title=`Wael Hany — ${c.name}`;$('#eb').textContent=`Work · ${c.short}`;$('#ttl').textContent=c.name;$('#ln').textContent=c.line;
 $('#cats').innerHTML=keys.map(x=>`<a href="#${x}" class="${x==k?'on':''}">${WH[x].name}</a>`).join('');
 const nk=keys[(keys.indexOf(k)+1)%keys.length];$('#next').textContent=WH[nk].name+' →';$('#next').href='#'+nk;
-document.documentElement.style.setProperty('--cw',c.items.every(v=>(v.ratio||c.ratio)=='9/16')?'420px':'820px');
-$('#list').innerHTML=c.items.map((v,i)=>`<article class="vid rv" id="sc${i}"><div class="box" style="--r:${v.ratio||c.ratio}">${v.src?`<video src="${v.src}" poster="${U.cover(v.src)}" controls playsinline preload="none"></video>`:'<div class="ph"><span class="ph-tc">00:00:00:00</span><span class="ph-bars">'+'<i></i>'.repeat(7)+'</span><span class="ph-t">Video coming soon</span></div>'}</div><div class="info"><div><span class="m">SC ${U.pad(i+1)}</span><h2>${v.title}</h2></div><p>${v.client} · ${v.platform}</p></div>${v.youtube?`<a class="yt" href="${v.youtube}" target="_blank" rel="noopener" aria-label="Full video on YouTube: ${v.title}"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><b>Full video</b><span class="ln">${v.full?v.full+' · ':''}YouTube</span></a>`:''}</article>`).join('');
+document.documentElement.style.setProperty('--cw',c.items.every(v=>(v.ratio||c.ratio)=='9/16')?'clamp(280px,calc((100svh - 246px)*.5625),420px)':'820px');
+$('#list').innerHTML=c.items.map((v,i)=>`<article class="vid rv" id="sc${i}"><div class="box" style="--r:${v.ratio||c.ratio}">${v.src?WHP.html(v.src,v.title,HD):'<div class="ph"><span class="ph-tc">00:00:00:00</span><span class="ph-bars">'+'<i></i>'.repeat(7)+'</span><span class="ph-t">Video coming soon</span></div>'}</div><div class="info"><div><span class="m">SC ${U.pad(i+1)}</span><h2>${v.title}</h2></div><p>${v.client} · ${v.platform}</p></div>${v.youtube?`<a class="yt" href="${v.youtube}" target="_blank" rel="noopener" aria-label="Full video on YouTube: ${v.title}"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><b>Full video</b><span class="ln">${v.full?v.full+' · ':''}YouTube</span></a>`:''}</article>`).join('');
 const shots=U.shots(k);
 /* loose, uneven placement: w = width in % of the margin, x = 0 left … 1 right, dy = nudge in %, r = tilt */
 const spots=[{w:74,x:.15,dy:0,r:-2.2},{w:66,x:.9,dy:1,r:1.8},{w:64,x:.9,dy:1,r:1.6},{w:74,x:.4,dy:-1,r:-1.8},{w:70,x:.3,dy:-1,r:-1.4},{w:64,x:.7,dy:-1,r:2.2}];
@@ -149,7 +183,7 @@ $('#sl').innerHTML=shots.length?side(0):mini();$('#sr').innerHTML=shots.length?s
 $('#note').textContent=c.items.some(v=>v.src)?'':'Videos and storyboards appear here as soon as the real files are added.';
 $('#v1').innerHTML=c.items.map((v,i)=>`<button data-v="sc${i}">SC ${U.pad(i+1)} · ${v.title}</button>`).join('');
 $('#v1').querySelectorAll('button').forEach(b=>b.onclick=()=>{const e=document.getElementById(b.dataset.v),r=e.getBoundingClientRect(),y=Math.max(0,r.top+scrollY-Math.max(84,(innerHeight-r.height)/2));glide?glide.scrollTo(y,{duration:1.1}):scrollTo({top:y,behavior:calm?'auto':'smooth'})});
-io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08});near&&near.disconnect();near=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.preload='metadata';near.unobserve(en.target)}}),{rootMargin:'80% 0px'});document.querySelectorAll('.vid video').forEach(v=>near.observe(v));
+io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08});near&&near.disconnect();near=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.preload='metadata';near.unobserve(en.target)}}),{rootMargin:'80% 0px'});ready&&ready.disconnect();ready=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!(navigator.connection&&navigator.connection.saveData)){en.target.preload='auto';ready.unobserve(en.target)}}),{threshold:.45});document.querySelectorAll('.vid video').forEach(v=>{near.observe(v);ready.observe(v)});document.querySelectorAll('.tp').forEach(b=>WHP.setup(b));
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>o!==v&&o.pause())));
 glide?glide.scrollTo(0,{immediate:true,force:true}):scrollTo(0,0);measure()};
