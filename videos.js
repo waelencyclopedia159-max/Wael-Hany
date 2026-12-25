@@ -57,9 +57,13 @@ window.WH = {
     reel: ['reels/longform.mp4'],
     items: [
       { src: 'videos/pancreas.mp4', title: 'Growing a pancreas in a pig', client: 'VET115', platform: 'Before & after', ratio: '9/16', youtube: 'https://www.youtube.com/watch?v=i7VAUNp78mU', full: '8:54' },
+      { src: 'videos/sugar-coverup.mp4', title: 'The sugar cover-up', client: 'Bahaa', platform: 'Voice-over to motion', ratio: '9/16', youtube: 'https://www.youtube.com/watch?v=v2TjcET_ajc', full: '10:53' },
       { src: 'videos/pig-virus.mp4', title: 'The virus inside the pig', client: 'VET115', platform: 'Before & after', ratio: '9/16', youtube: 'https://www.youtube.com/watch?v=i7VAUNp78mU', full: '8:54' },
+      { src: 'videos/sugar-names.mp4', title: 'The hidden names of sugar', client: 'Bahaa', platform: 'Before & after', ratio: '9/16', youtube: 'https://www.youtube.com/watch?v=v2TjcET_ajc', full: '10:53' },
       { src: 'videos/mad-cow.mp4', title: 'Mad cow disease: the prion story', client: 'VET115', platform: 'Before & after', ratio: '9/16', youtube: 'https://www.youtube.com/watch?v=KB3BHPceV9s', full: '8:18' },
-      { src: 'videos/intro-washeek.mp4', title: 'State budget explainer', client: 'Ministry of Labour, Oman', platform: 'Before & after', ratio: '9/16' }
+      { src: 'videos/first-stock-market.mp4', title: 'The first stock market', client: 'Bahaa', platform: 'Before & after', ratio: '9/16', youtube: 'https://www.youtube.com/watch?v=58ZLwrujF1s', full: '20:43' },
+      { src: 'videos/intro-washeek.mp4', title: 'State budget explainer', client: 'Ministry of Labour, Oman', platform: 'Before & after', ratio: '9/16' },
+      { src: 'videos/phone-trade.mp4', title: 'Trading, explained with a phone', client: 'Bahaa', platform: 'Voice-over to motion', ratio: '9/16', youtube: 'https://www.youtube.com/watch?v=58ZLwrujF1s', full: '20:43' }
     ]
   }
 };
